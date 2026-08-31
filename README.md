@@ -23,8 +23,11 @@ whole thing quietly isn't done.
 | **auto-doc** | Documentation, changelogs, wikis and feature claims the code has outrun — including the in-product copy and the forty locales still promising a removed feature |
 | **auto-web** | Deployed infrastructure that has drifted from the repo. Read-only first, and it never touches production on its own |
 | **auto-brand-parity** | Icons, logos and brand assets that disagree across Windows, macOS, Linux, iOS, Android and the web |
-| **auto-media-maker** | Onboarding, tutorial and launch video that silently went stale when the product moved |
-| **auto-balance** | Sessions that fight each other for CPU, RAM and hardware. Coordinates parallel builds, arbitrates devices, and sizes its own agent count so you never hit account limits |
+| **auto-media-maker** | Onboarding, tutorial and launch video that silently went stale when the product moved — and hands the onboarding video and the stinger to the two skills below |
+| **auto-media-onboarding** | A welcome video that teaches a first run the product no longer has — a step reordered, a permission prompt that now comes first, an email verification nobody filmed. Re-walks signup, install and permissions on a clean account rather than trusting the diff, because a sequence can break without a single file changing |
+| **auto-media-stinger** | A launch ad selling last quarter's product: the retired tagline, the old price, a hero screen that no longer exists. Holds one deliverable to advertising craft instead of tutorial craft, checks every line against the banned-claims list before a credit is spent, and confirms the music plan actually grants paid advertising |
+| **auto-balance** | Sessions that fight each other for CPU and RAM. Coordinates parallel builds, sizes its own agent count so you never hit account limits, and hands hardware arbitration to auto-device-lock |
+| **auto-device-lock** | Two windows driving one phone. A device lease every session on the machine can see — taken before the first `adb` call, proven live by the holder's own process rather than a heartbeat that a thinking agent stops sending, fenced so a session that was declared dead cannot wake up and write to hardware it no longer owns, and sticky so a project's screenshots keep coming from the same device |
 | **auto-issue-fix** | Reported bugs sitting unread across GitHub, Jira, Linear, Slack, ClickUp and your crash reporter. Finds them, fixes them with a regression test, replies with the fix, updates the tracker — reading freely, writing only under gates |
 | **auto-audit-security** | A system called secure because the scan was clean. Adversarial review of access control route by route, licensing and paywall bypass, secrets in shipped artifacts — plus an honest compliance-readiness assessment that never claims a certification only an auditor can issue |
 | **auto-comment** | Comments that contradict the code after successive passes by different hands. Resumable: it records where it stopped, picks up from the commits since, and never touches the directives, pragmas and license headers that are load-bearing |
@@ -83,7 +86,8 @@ Invoke any of them by name:
 /auto-license-check  /auto-brand-parity   /auto-everything
 /auto-ui-ux          /auto-media-maker    /auto-audit-security
 /auto-comment        /auto-skill-update   /auto-agent-eco
-/auto-agent-max
+/auto-agent-max      /auto-device-lock    /auto-media-stinger
+/auto-media-onboarding
 ```
 
 Or let them trigger themselves. Each description fires on the moment it applies — when an agent is
@@ -94,9 +98,12 @@ looking at it, or report documentation current without checking.
 
 ```
 skills/<name>/SKILL.md    # one self-contained skill per directory
+skills/<name>/*           # optional helper scripts shipped beside it
 ```
 
-That is the whole project. Adding a skill is adding a directory.
+Most skills are a single `SKILL.md`. A few ship a helper next to it — `auto-device-lock` ships
+`devlock`, the lease tool the skill drives, and `selftest.sh`, which exercises it. The installer
+copies the whole directory, so adding a skill is still just adding a directory.
 
 ## License
 
